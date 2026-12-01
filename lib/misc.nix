@@ -1,6 +1,6 @@
-_inputs: final: prev:
+finalLib: prevLib:
 let
-  inherit (prev.lib)
+  inherit (prevLib)
     filter
     foldl'
     genAttrs
@@ -10,7 +10,7 @@ let
     substring
     unique
     ;
-  inherit (final.lib)
+  inherit (finalLib)
     bit
     ;
 
@@ -65,15 +65,14 @@ let
   # after that the sign bit will overflow.
   hexToDec = v: foldl' (acc: x: (bit.left acc 4) + hexLiteralValues.${x}) 0 (stringToCharacters v);
 in
-{
-  lib = prev.lib // {
-    inherit
-      hexToDec
-      concatAttrs
-      countOccurrences
-      duplicates
-      isAbsolutePath
-      mergeToplevelConfigs
-      ;
-  };
+prevLib
+// {
+  inherit
+    hexToDec
+    concatAttrs
+    countOccurrences
+    duplicates
+    isAbsolutePath
+    mergeToplevelConfigs
+    ;
 }
