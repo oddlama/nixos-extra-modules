@@ -60,8 +60,10 @@
         };
       };
       flake.overlays = {
-        nixos-extra-modules = import ./overlay.nix inputs;
+        nixos-extra-modules = import ./overlay.nix;
         default = self.overlays.nixos-extra-modules;
+        # example usage: lib = inputs.nixpkgs.lib.extend overlays.nixos-extra-libs;
+        nixos-extra-libs = import ./overlay-libs.nix inputs.nixpkgs.lib;
       };
 
       perSystem =
